@@ -12,7 +12,7 @@ These build patterns power the analysis engine at [Disco Chess](https://www.disc
 
 Generic Stockfish binaries target the lowest common denominator CPU to maximize compatibility. Cloud providers (AWS, GCP, Azure) run modern CPUs with advanced instruction sets that Stockfish can leverage:
 
-### What These Instructions Do (Plain English)
+### What These Instructions Do
 
 **BMI2 (Bit Manipulation Instructions 2):**
 Chess engines represent the board as 64-bit numbers called "bitboards" - one bit per square. BMI2 includes special instructions (PEXT/PDEP) that can extract and rearrange bits in a single CPU cycle, making move generation and attack detection faster. Without BMI2, the engine must use multiple operations to achieve the same result.
@@ -174,12 +174,3 @@ Based on community benchmarks:
 |-----------|-------------------|
 | Apple M1/M2/M3 | armv8 |
 | AWS Graviton2/3 | armv8 |
-
-## License
-
-MIT License - see [LICENSE](LICENSE)
-
-## Credits
-
-- [Stockfish](https://stockfishchess.org/) - Open source chess engine
-- Build patterns from [Disco Chess](https://www.discochess.com) production infrastructure
